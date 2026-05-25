@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <xs:element name="HR_Database">
+    <xs:complexType>
+      <xs:sequence>
+        
+        <xs:element name="REGIONS" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="REGION" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="region_id" type="xs:integer"/>
+                    <xs:element name="region_name" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="COUNTRIES" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="COUNTRY" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="country_id" type="xs:string"/>
+                    <xs:element name="country_name" type="xs:string" minOccurs="0"/>
+                    <xs:element name="region_id" type="xs:integer" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="LOCATIONS" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="LOCATION" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="location_id" type="xs:integer"/>
+                    <xs:element name="street_address" type="xs:string" minOccurs="0"/>
+                    <xs:element name="postal_code" type="xs:string" minOccurs="0"/>
+                    <xs:element name="city" type="xs:string"/>
+                    <xs:element name="state_province" type="xs:string" minOccurs="0"/>
+                    <xs:element name="country_id" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="DEPARTMENTS" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="DEPARTMENT" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="department_id" type="xs:integer"/>
+                    <xs:element name="department_name" type="xs:string"/>
+                    <xs:element name="manager_id" type="xs:string" minOccurs="0"/>
+                    <xs:element name="location_id" type="xs:integer" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="JOBS" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="JOB" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="job_id" type="xs:string"/>
+                    <xs:element name="job_title" type="xs:string"/>
+                    <xs:element name="min_salary" type="xs:decimal" minOccurs="0"/>
+                    <xs:element name="max_salary" type="xs:decimal" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="EMPLOYEES" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="EMPLOYEE" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="employee_id" type="xs:integer"/>
+                    <xs:element name="first_name" type="xs:string" minOccurs="0"/>
+                    <xs:element name="last_name" type="xs:string"/>
+                    <xs:element name="email" type="xs:string"/>
+                    <xs:element name="phone_number" type="xs:string" minOccurs="0"/>
+                    <xs:element name="hire_date" type="xs:date"/>
+                    <xs:element name="job_id" type="xs:string"/>
+                    <xs:element name="salary" type="xs:decimal" minOccurs="0"/>
+                    <xs:element name="commission_pct" type="xs:decimal" minOccurs="0"/>
+                    <xs:element name="manager_id" type="xs:string" minOccurs="0"/>
+                    <xs:element name="department_id" type="xs:integer" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="JOB_HISTORY" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="JOB_HISTORY" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="employee_id" type="xs:integer"/>
+                    <xs:element name="start_date" type="xs:date"/>
+                    <xs:element name="end_date" type="xs:date"/>
+                    <xs:element name="job_id" type="xs:string"/>
+                    <xs:element name="department_id" type="xs:integer" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+    </xs:complexType>
+
+    <xs:key name="PK_Region">
+      <xs:selector xpath="REGIONS/REGION"/>
+      <xs:field xpath="region_id"/>
+    </xs:key>
+
+    <xs:key name="PK_Country">
+      <xs:selector xpath="COUNTRIES/COUNTRY"/>
+      <xs:field xpath="country_id"/>
+    </xs:key>
+
+    <xs:key name="PK_Location">
+      <xs:selector xpath="LOCATIONS/LOCATION"/>
+      <xs:field xpath="location_id"/>
+    </xs:key>
+
+    <xs:key name="PK_Department">
+      <xs:selector xpath="DEPARTMENTS/DEPARTMENT"/>
+      <xs:field xpath="department_id"/>
+    </xs:key>
+
+    <xs:key name="PK_Job">
+      <xs:selector xpath="JOBS/JOB"/>
+      <xs:field xpath="job_id"/>
+    </xs:key>
+
+    <xs:key name="PK_Employee">
+      <xs:selector xpath="EMPLOYEES/EMPLOYEE"/>
+      <xs:field xpath="employee_id"/>
+    </xs:key>
+
+    <xs:keyref name="FK_Country_Region" refer="PK_Region">
+      <xs:selector xpath="COUNTRIES/COUNTRY"/>
+      <xs:field xpath="region_id"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_Location_Country" refer="PK_Country">
+      <xs:selector xpath="LOCATIONS/LOCATION"/>
+      <xs:field xpath="country_id"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_Department_Location" refer="PK_Location">
+      <xs:selector xpath="DEPARTMENTS/DEPARTMENT"/>
+      <xs:field xpath="location_id"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_Employee_Job" refer="PK_Job">
+      <xs:selector xpath="EMPLOYEES/EMPLOYEE"/>
+      <xs:field xpath="job_id"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_Employee_Department" refer="PK_Department">
+      <xs:selector xpath="EMPLOYEES/EMPLOYEE"/>
+      <xs:field xpath="department_id"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_JobHistory_Employee" refer="PK_Employee">
+      <xs:selector xpath="JOB_HISTORY/JOB_HISTORY"/>
+      <xs:field xpath="employee_id"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_JobHistory_Job" refer="PK_Job">
+      <xs:selector xpath="JOB_HISTORY/JOB_HISTORY"/>
+      <xs:field xpath="job_id"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_JobHistory_Department" refer="PK_Department">
+      <xs:selector xpath="JOB_HISTORY/JOB_HISTORY"/>
+      <xs:field xpath="department_id"/>
+    </xs:keyref>
+
+  </xs:element>
+</xs:schema>
